@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr Habib Ur Rehman — Prescription Pad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #e8302a;
+    --dark-red: #c0281f;
+    --ink: #1c1c1c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #888;
+    font-family: "Segoe UI", "Trebuchet MS", Arial, sans-serif;
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    padding: 24px 0;
+  }
+
+  /* A4 sheet */
+  .sheet {
+    position: relative;
+    width: 210mm;
+    height: 297mm;
+    background: #fff;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 10mm 12mm 0 12mm;
+  }
+
+  /* Red band along the left edge */
+  .red-band {
+    position: absolute;
+    left: 0;
+    top: 9mm;
+    bottom: 0;
+    width: 5.5mm;
+    background: var(--red);
+  }
+
+  /* ---------- Header ---------- */
+  .pad-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 2mm 0 0 6mm;
+  }
+  .doc-id .doc-name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 20pt;
+    letter-spacing: 0.02em;
+    color: var(--dark-red);
+  }
+  .doc-id .degrees {
+    font-size: 9.5pt;
+    font-weight: 600;
+    margin: 1mm 0 2mm 0;
+  }
+  .doc-id .role {
+    font-size: 10.5pt;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .logo-wrap { text-align: center; width: 44mm; }
+  .logo-wrap svg { width: 40mm; height: 40mm; display: block; margin: 0 auto; }
+  .logo-urdu {
+    font-family: "Noto Nastaliq Urdu", serif;
+    font-size: 13pt;
+    color: var(--dark-red);
+    line-height: 1.9;
+    margin-top: -2mm;
+  }
+
+  /* ---------- Patient row ---------- */
+  .patient-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 6mm;
+    padding: 8mm 0 0 6mm;
+    font-size: 12pt;
+    font-weight: 700;
+  }
+  .patient-row .field { display: flex; align-items: flex-end; }
+  .patient-row .line {
+    border-bottom: 1.6px solid var(--ink);
+    height: 5mm;
+  }
+  .patient-row .name { flex: 1.9; }
+  .patient-row .age { flex: 1; }
+  .patient-row .date { flex: 1; }
+  .patient-row .field .line { flex: 1; margin-left: 2mm; }
+
+  /* ---------- Body ---------- */
+  .pad-body {
+    flex: 1;
+    display: flex;
+    margin-top: 8mm;
+    min-height: 0;
+  }
+  .expert-col {
+    width: 40mm;
+    padding: 10mm 4mm 0 6mm;
+    font-size: 11.5pt;
+    line-height: 1.35;
+  }
+  .expert-col .head {
+    font-weight: 700;
+    margin-bottom: 8mm;
+  }
+  .expert-col .item { margin-bottom: 16mm; }
+  .rx-col {
+    flex: 1;
+    border-left: 1.8px solid var(--ink);
+    padding: 4mm 0 0 6mm;
+    position: relative;
+  }
+  .rx-col .rx {
+    font-size: 13pt;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .court-note {
+    position: absolute;
+    right: 0;
+    bottom: 3mm;
+    font-size: 8pt;
+    font-weight: 600;
+  }
+
+  /* ---------- Footer ---------- */
+  .pad-footer {
+    display: flex;
+    align-items: stretch;
+    border-top: 1.8px solid var(--ink);
+    margin-left: 6mm;
+    font-size: 10.5pt;
+    min-height: 16mm;
+  }
+  .pad-footer > div {
+    padding: 3mm 4mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .pad-footer .consult {
+    flex: 1.2;
+    font-weight: 600;
+  }
+  .pad-footer .consult .row { display: flex; gap: 5mm; }
+  .pad-footer .consult .row span:first-child { min-width: 24mm; }
+  .pad-footer .appointment {
+    flex: 1;
+    border-left: 1.8px solid var(--ink);
+    border-right: 1.8px solid var(--ink);
+    text-align: center;
+    font-weight: 600;
+  }
+  .pad-footer .appointment .phone { font-size: 12pt; font-weight: 800; letter-spacing: 0.02em; }
+  .pad-footer .address {
+    flex: 1.2;
+    text-align: center;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  /* ---------- Print ---------- */
+  @page { size: A4; margin: 0; }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .sheet { box-shadow: none; width: 210mm; height: 296mm; }
+    .no-print { display: none; }
+  }
+  .print-hint {
+    position: fixed;
+    right: 16px;
+    top: 16px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 13px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    border: none;
+  }
+</style>
+</head>
+<body>
+<button class="print-hint no-print" onclick="window.print()">🖨 Print / Save PDF</button>
+
+<div class="sheet">
+  <div class="red-band"></div>
+
+  <!-- Header -->
+  <header class="pad-header">
+    <div class="doc-id">
+      <div class="doc-name">DR HABIB UR REHMAN</div>
+      <div class="degrees">B.sc, B.D.S, R.D.S</div>
+      <div class="role">
+        Senior Dental Surgeon<br>
+        X. Dental Surgeon<br>
+        Ministry Of Health<br>
+        Saudi Arabia
+      </div>
+    </div>
+    <div class="logo-wrap">
+      <!-- Lahore Poly Clinic logo -->
+      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Lahore Poly Clinic logo">
+        <defs>
+          <path id="arcTop" d="M 30 108 A 78 78 0 0 1 170 108" fill="none"/>
+        </defs>
+        <text font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#e8302a" letter-spacing="2.5">
+          <textPath href="#arcTop" startOffset="50%" text-anchor="middle">LAHORE POLY CLINIC</textPath>
+        </text>
+        <circle cx="100" cy="118" r="62" fill="#e8302a"/>
+        <rect x="86" y="72" width="28" height="92" fill="#fff"/>
+        <rect x="54" y="104" width="92" height="28" fill="#fff"/>
+      </svg>
+      <div class="logo-urdu">لاہور پولی کلینک</div>
+    </div>
+  </header>
+
+  <!-- Patient row -->
+  <div class="patient-row">
+    <div class="field name">Patient Name:<span class="line"></span></div>
+    <div class="field age">Age:<span class="line"></span></div>
+    <div class="field date">Date:<span class="line"></span></div>
+  </div>
+
+  <!-- Body -->
+  <div class="pad-body">
+    <div class="expert-col">
+      <div class="head">Expert In:</div>
+      <div class="item">Fixed Teeth<br>Replacement</div>
+      <div class="item">Remove able<br>Teeth<br>Replacement</div>
+      <div class="item">Root Canal<br>Treatment</div>
+      <div class="item">Orthodontic<br>Treatment</div>
+    </div>
+    <div class="rx-col">
+      <div class="rx">RX</div>
+      <div class="court-note">Note: This Is Not Valid For Any Court</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="pad-footer">
+    <div class="consult">
+      <div class="row"><span>Consultation</span><span>Morning:10-2pm</span></div>
+      <div class="row"><span>MON-SAT</span><span>Evening 6-10pm</span></div>
+    </div>
+    <div class="appointment">
+      <div>For Appointment</div>
+      <div class="phone">0307-4364246</div>
+    </div>
+    <div class="address">
+      Basement<br>
+      Fazal Din Pharmacy Azam Garden<br>
+      Main Gate Multan Road Lahore
+    </div>
+  </footer>
+</div>
+</body>
+</html>
