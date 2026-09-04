@@ -103,18 +103,11 @@
 .contact-hero-grid { display: flex; justify-content: space-between; align-items: flex-start; gap: 60px; width: 100%; }
 .contact-hero-desc { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; max-width: 374px; width: 100%; }
 .contact-form-card { background: var(--white); border-radius: 16px; padding: 40px; max-width: 740px; width: 100%; }
-.clinics-head { display: flex; align-items: center; gap: 16px; justify-content: space-between; width: 100%; }
-.address-cards { display: flex; gap: 24px; width: 100%; }
-.address-card { display: flex; flex-direction: column; gap: 24px; flex: 1; min-width: 0; }
-.address-card img { width: 100%; height: 260px; border-radius: 16px; object-fit: cover; }
-.address-card .t { display: flex; flex-direction: column; gap: 10px; }
 @media (max-width: 1359.98px) {
   .contact-hero-grid { flex-direction: column; gap: 40px; }
   .contact-hero-desc { max-width: none; }
-  .clinics-head { flex-direction: column; align-items: flex-start; gap: 24px; }
 }
 @media (max-width: 809.98px) {
-  .address-cards { flex-direction: column; }
   .contact-form-card { padding: 24px 20px; }
 }
 
@@ -133,9 +126,9 @@
 .svc-video video { width: 100%; height: 667px; object-fit: cover; display: block; }
 .svc-stats { display: flex; justify-content: space-between; gap: 30px; width: 100%; flex-wrap: wrap; }
 .service-stack { display: flex; flex-direction: column; gap: 100px; width: 100%; }
+.svc-sticky { width: 100%; }
 .svc2 {
-  position: sticky;
-  top: 110px;
+  position: relative;
   background: var(--white);
   border-radius: 24px;
   padding: 20px;
@@ -152,6 +145,23 @@
 .svc2 .sv-point { display: flex; align-items: center; gap: 8px; font-size: 16px; letter-spacing: -0.3px; line-height: 170%; color: var(--primary); }
 .svc2 .sv-point img { width: 20px; height: 20px; }
 .svc2 > img { width: 610px; height: 640px; border-radius: 24px; object-fit: cover; flex: none; }
+/* Desktop: each card is centred in the viewport and holds there while the
+   next one scrolls up and stacks over it. */
+@media (min-width: 1360px) {
+  .service-stack { gap: 0; }
+  .svc-sticky {
+    position: sticky;
+    top: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+  /* Keep the card shorter than the screen so there is an equal margin on all
+     four sides. The gap underneath is what lets you watch the next card rise
+     up and overlap this one, instead of it snapping into place. */
+  .svc2 > img { height: min(640px, calc(100vh - 260px)); }
+  .svc2 .sv-text { max-height: calc(100vh - 260px); }
+}
 @media (max-width: 1359.98px) {
   .svc-video video { height: 400px; }
   .svc-hero-head { flex-direction: column; align-items: flex-start; }

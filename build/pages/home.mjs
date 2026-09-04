@@ -1,4 +1,4 @@
-import { esc, btn, sectionTitle, shell, local, ASSET } from "../lib.mjs";
+import { esc, btn, sectionTitle, shell, local, ASSET, SPECIALTIES } from "../lib.mjs";
 
 const IMG = {
   hero: "/assets/dwzCtU8c3DjyJ7RQS6JO6qeEM2w.jpg",
@@ -61,6 +61,27 @@ function featureCardIconTop(title, desc) {
   </div>`;
 }
 
+/* Before/after comparison slider — drag, click or arrow-key the divider.
+   Swap the images by overwriting the files in /assets with the same names. */
+function beforeAfter({ before, after, label }) {
+  return `
+  <div class="ba-slider" data-ba>
+    <img class="ba-img" src="${before}" alt="${esc(label)} — before treatment" draggable="false">
+    <span class="ba-label ba-label-before">Before</span>
+    <div class="ba-after">
+      <img class="ba-img" src="${after}" alt="${esc(label)} — after treatment" draggable="false">
+      <span class="ba-label ba-label-after">After</span>
+    </div>
+    <button type="button" class="ba-handle" role="slider" aria-orientation="horizontal"
+            aria-label="${esc(label)}: drag to compare before and after"
+            aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <span class="ba-knob" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M10 7.5 5.5 12 10 16.5M14 7.5l4.5 4.5-4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button>
+  </div>`;
+}
+
 function factCard(count, fact, delay) {
   return `
   <div class="fact-card anim" data-anim="up-small" data-delay="${delay}">
@@ -119,6 +140,28 @@ export function doctorCard(d) {
       <span class="ds-role">${esc(d.designation)}</span>
     </span>
   </a>`;
+}
+
+/* Featured single-doctor block: portrait beside credentials, bio and specialties. */
+export function doctorFeature(d, { compact = false } = {}) {
+  const summary = (d.content.match(/<p>(.*?)<\/p>/) || [, ""])[1];
+  return `
+  <div class="doctor-feature">
+    <a class="df-photo" href="/doctors/${d.slug}" aria-label="${esc(d.name)} profile">
+      <img src="${d.image ? d.image.src : ""}" alt="${esc(d.image ? d.image.alt : d.name)}">
+    </a>
+    <div class="df-info">
+      <div class="df-head">
+        <h2 class="h2">${esc(d.name)}</h2>
+        <p class="df-role">${esc(d.designation)}${d.credentials ? ` &middot; ${esc(d.credentials)}` : ""}</p>
+      </div>
+      <p class="body-16 df-bio">${summary}</p>
+      <div class="df-specialties">
+        ${SPECIALTIES.map((s) => `<span class="df-spec"><img src="${IMG.checkDark}" alt="">${esc(s)}</span>`).join("")}
+      </div>
+      ${compact ? "" : `<div class="df-actions">${btn("View Full Profile", `/doctors/${d.slug}`)}</div>`}
+    </div>
+  </div>`;
 }
 
 /* Bar doctor card: name bar overlaid inside the image (about hero) */
@@ -223,10 +266,10 @@ export function homePage({ services, doctors, blog }) {
           </div>
         </div>
         <div class="fact-cards">
-          ${factCard("$8B+", "Dental Practices Under Management", 0.2)}
-          ${factCard("100+", "Active Dental Portfolio Companies", 0.3)}
-          ${factCard("65 +", "Dental IPO Portfolio", 0.4)}
-          ${factCard("175 +", "Dental Marketing Association (DMA)", 0.4)}
+          ${factCard("15+", "Years of Clinical Experience", 0.2)}
+          ${factCard("5,000+", "Patients Treated", 0.3)}
+          ${factCard("1,200+", "Smiles Restored & Aligned", 0.4)}
+          ${factCard("6 Days", "Open Monday to Saturday", 0.4)}
         </div>
       </div>
     </div>
@@ -278,10 +321,19 @@ export function homePage({ services, doctors, blog }) {
           ${sectionTitle("Why choose us", "dark")}
           <h2 class="h2">Before &amp; After Gallery.</h2>
         </div>
-        <div style="display:flex;gap:16px" class="choose-cards">
-          ${featureCardIconTop("Fixed & Removable Teeth Replacement", "Expert crowns, bridges, and dentures crafted for comfort and a natural look — restoring full function to your smile.")}
-          ${featureCardIconTop("Root Canal Treatment", "Gentle, precise root canal therapy that saves your natural teeth and relieves pain, performed with modern techniques.")}
-          ${featureCardIconTop("Orthodontic Treatment", "Braces and alignment solutions to straighten your teeth and perfect your bite, tailored to every age.")}
+        <div class="choose-cards">
+          <div class="choose-col">
+            ${beforeAfter({ before: "/assets/ba-replacement-before.jpg", after: "/assets/ba-replacement-after.jpg", label: "Fixed & removable teeth replacement" })}
+            ${featureCardIconTop("Fixed & Removable Teeth Replacement", "Expert crowns, bridges, and dentures crafted for comfort and a natural look — restoring full function to your smile.")}
+          </div>
+          <div class="choose-col">
+            ${beforeAfter({ before: "/assets/ba-orthodontic-before.jpg", after: "/assets/ba-orthodontic-after.jpg", label: "Orthodontic treatment" })}
+            ${featureCardIconTop("Orthodontic Treatment", "Braces and alignment solutions to straighten your teeth and perfect your bite, tailored to every age.")}
+          </div>
+          <div class="choose-col">
+            ${beforeAfter({ before: "/assets/ba-rootcanal-before.jpg", after: "/assets/ba-rootcanal-after.jpg", label: "Root canal treatment" })}
+            ${featureCardIconTop("Root Canal Treatment", "Gentle, precise root canal therapy that saves your natural teeth and relieves pain, performed with modern techniques.")}
+          </div>
         </div>
       </div>
     </div>
@@ -296,14 +348,12 @@ export function homePage({ services, doctors, blog }) {
       <div style="display:flex;flex-direction:column;gap:80px">
         <div class="sec-head">
           <div class="bullet-title">
-            ${sectionTitle("Our Team", "dark")}
-            <h2 class="h2">Team Members</h2>
+            ${sectionTitle("Your Dentist", "dark")}
+            <h2 class="h2">Meet Your Dentist</h2>
           </div>
-          ${btn("See All Doctors", "/doctors")}
+          ${btn("Book an Appointment", "/contact")}
         </div>
-        <div class="doctor-grid">
-          ${doctors.slice(0, 3).map(doctorCard).join("")}
-        </div>
+        ${doctorFeature(doctors[0])}
       </div>
     </div>
   </section>
@@ -314,13 +364,15 @@ export function homePage({ services, doctors, blog }) {
       <div style="position:relative;display:flex;justify-content:flex-start">
         <div class="contact-card">
           <form class="contact-form" data-demo-form>
-            <label class="form-label"><span class="lbl">First Name *</span><input class="form-input" type="text" name="name" placeholder="Jane Smith" required></label>
-            <label class="form-label"><span class="lbl">Email *</span><input class="form-input" type="email" name="email" placeholder="jane@framer.com" required></label>
+            <label class="form-label"><span class="lbl">First Name *</span><input class="form-input" type="text" name="name" placeholder="Your full name" required></label>
+            <label class="form-label"><span class="lbl">Email *</span><input class="form-input" type="email" name="email" placeholder="you@example.com" required></label>
             <label class="form-label"><span class="lbl">Department *</span>
               <select class="form-input" name="department" required>
-                <option value="General">General</option>
-                <option value="Dental">Dental</option>
-                <option value="injury">injury</option>
+                <option value="General Check-up">General Check-up</option>
+                <option value="Teeth Replacement">Teeth Replacement</option>
+                <option value="Root Canal">Root Canal</option>
+                  <option value="Orthodontics">Orthodontics</option>
+                  <option value="Emergency">Emergency</option>
               </select>
             </label>
             <label class="form-label"><span class="lbl">Date *</span><input class="form-input" type="date" name="date" required></label>

@@ -102,6 +102,76 @@
     });
   });
 
+  /* ---------- Before / After comparison sliders ---------- */
+  document.querySelectorAll("[data-ba]").forEach((slider) => {
+    const handle = slider.querySelector(".ba-handle");
+    if (!handle) return;
+
+    let pos = 50;
+    let dragging = false;
+    let sweepTimers = [];
+
+    const apply = (p) => {
+      pos = Math.max(0, Math.min(100, p));
+      slider.style.setProperty("--pos", pos + "%");
+      handle.setAttribute("aria-valuenow", Math.round(pos));
+    };
+
+    const cancelSweep = () => {
+      sweepTimers.forEach(clearTimeout);
+      sweepTimers = [];
+      slider.classList.remove("ba-animating");
+    };
+
+    const posFromX = (clientX) => {
+      const r = slider.getBoundingClientRect();
+      return ((clientX - r.left) / r.width) * 100;
+    };
+
+    // Drag anywhere on the image, and tap/click to jump straight to that point
+    slider.addEventListener("pointerdown", (e) => {
+      cancelSweep();
+      dragging = true;
+      try { slider.setPointerCapture(e.pointerId); } catch (err) { /* older browsers */ }
+      apply(posFromX(e.clientX));
+    });
+    slider.addEventListener("pointermove", (e) => {
+      if (dragging) apply(posFromX(e.clientX));
+    });
+    const stopDrag = () => { dragging = false; };
+    slider.addEventListener("pointerup", stopDrag);
+    slider.addEventListener("pointercancel", stopDrag);
+    slider.addEventListener("lostpointercapture", stopDrag);
+
+    // Keyboard control once the handle is focused
+    handle.addEventListener("keydown", (e) => {
+      const step = e.shiftKey ? 10 : 2;
+      const moves = { ArrowLeft: -step, ArrowRight: step, Home: -100, End: 100 };
+      if (!(e.key in moves)) return;
+      cancelSweep();
+      apply(e.key === "Home" ? 0 : e.key === "End" ? 100 : pos + moves[e.key]);
+      e.preventDefault();
+    });
+    handle.addEventListener("click", (e) => e.preventDefault());
+
+    // Sweep once when it first scrolls into view, so visitors see it's interactive
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduced && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          io.unobserve(slider);
+          slider.classList.add("ba-animating");
+          sweepTimers.push(setTimeout(() => apply(78), 400));
+          sweepTimers.push(setTimeout(() => apply(24), 1300));
+          sweepTimers.push(setTimeout(() => apply(50), 2200));
+          sweepTimers.push(setTimeout(() => slider.classList.remove("ba-animating"), 3150));
+        }
+      }, { threshold: 0.35 });
+      io.observe(slider);
+    }
+  });
+
   /* ---------- Forms (demo submit) ---------- */
   document.querySelectorAll("form[data-demo-form]").forEach((form) => {
     form.addEventListener("submit", (e) => {

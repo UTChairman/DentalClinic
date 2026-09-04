@@ -13,9 +13,7 @@
 <link rel="stylesheet" href="/css/pages.css">
 <link rel="stylesheet" href="/css/inner.css">
 <style>
-      .lm-hidden-wrap { display: none; }
-      .service-stack > div { display: contents; }
-      .service-stack > div.lm-hidden-wrap { display: none; }
+      .lm-hidden-wrap { display: none !important; }
       @media (max-width: 1359.98px) {
         .svc-hero-pad { padding: 170px 30px 100px 30px !important; }
         .svc-list-wrap { gap: 60px !important; }
@@ -41,33 +39,27 @@
           <a class="nav-link" href="/">Home</a>
           <a class="nav-link" href="/about">About</a>
           <div class="nav-dd">
-            <button class="nav-dd-toggle" aria-haspopup="true">All Pages <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 5.25 7 8.75l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="nav-dd-toggle" aria-haspopup="true">Services <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 5.25 7 8.75l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <div class="nav-dd-panel">
               <div class="nav-dd-col">
                 <div class="nav-dd-group">
-                  <span class="group-label">Demo Pages</span>
-                  <a class="nav-link" href="/">Home</a>
-                </div>
-                <div class="nav-dd-group">
-                  <span class="group-label">Other Pages</span>
-                  <a class="nav-link" href="/about">About Us</a>
-                  <a class="nav-link" href="/contact">Contact</a>
-                  <a class="nav-link" href="/404">404</a>
+                  <a class="nav-link" href="/service/pediatric-dentistry">Pediatric Dentistry</a>
+                  <a class="nav-link" href="/service/cosmetic-dentistry">Cosmetic Dentistry</a>
+                  <a class="nav-link" href="/service/restorative-dentistry">Restorative Dentistry</a>
+                  <a class="nav-link" href="/service/orthodontics-care">Orthodontics Care</a>
                 </div>
               </div>
               <div class="nav-dd-col">
                 <div class="nav-dd-group">
-                  <span class="group-label">Inner Pages</span>
-                  <a class="nav-link" href="/service">Service</a>
-                  <a class="nav-link" href="/service/pediatric-dentistry">Service Details (CMS)</a>
-                  <a class="nav-link" href="/doctors">Doctors</a>
-                  <a class="nav-link" href="/doctors/dr-james-anderson">Doctor Details (CMS)</a>
-                  <a class="nav-link" href="/blog">Blog</a>
-                  <a class="nav-link" href="/blog/10-dental-care-tips-for-a-healthier-brighter-smile">Blog Details (CMS)</a>
+                  <a class="nav-link" href="/service/preventive-dentistry">Preventive Dentistry</a>
+                  <a class="nav-link" href="/service/emergency-dentistry">Emergency Dentistry</a>
+                  <a class="nav-link" href="/service/periodontal-care">Periodontal Care</a>
+                  <a class="nav-link nav-dd-all" href="/service">View all treatments &rarr;</a>
                 </div>
               </div>
             </div>
           </div>
+          <a class="nav-link" href="/doctors">Our Doctor</a>
           <a class="nav-link" href="/blog">Blog</a>
         </nav>
         <div class="nav-cta"><a class="btn " href="/contact">
@@ -105,14 +97,11 @@
               <video src="/assets/NI75xUgGXWZWqTzIFQtT4ct58.mp4" autoplay muted loop playsinline></video>
             </div>
             <div class="svc-stats">
-              <span class="body-20-semibold-line" style="color:var(--black)">10 yers of  Experince</span>
-              <span class="body-20-semibold-line" style="color:var(--black)">5,000+ Smiles Transformed</span>
-              <span class="body-20-semibold-line" style="color:var(--black)">98% Patient Satisfaction</span>
-              <span class="body-20-semibold-line" style="color:var(--black)">1,200+ Pediatric Patients Treated</span>
+              <span class="body-20-semibold-line" style="color:var(--black)">Fixed Teeth Replacement</span><span class="body-20-semibold-line" style="color:var(--black)">Removable Teeth Replacement</span><span class="body-20-semibold-line" style="color:var(--black)">Root Canal Treatment</span><span class="body-20-semibold-line" style="color:var(--black)">Orthodontic Treatment</span>
             </div>
           </div>
           <div class="service-stack" data-loadmore-group>
-            <div>
+            <div class="svc-sticky">
   <div class="svc2">
     
     <div class="sv-text">
@@ -139,7 +128,7 @@
     </span></a>
       </div>
     </div><img src="/assets/FJKJLBWBhHElIY3TIqOMC62GnYY.jpg" alt="Pediatric Dentistry">
-  </div></div><div>
+  </div></div><div class="svc-sticky">
   <div class="svc2">
     <img src="/assets/OiaXkGueynposPCkWfRVCtU6rk.jpg" alt="Cosmetic Dentistry">
     <div class="sv-text">
@@ -166,7 +155,7 @@
     </span></a>
       </div>
     </div>
-  </div></div><div>
+  </div></div><div class="svc-sticky">
   <div class="svc2">
     
     <div class="sv-text">
@@ -193,7 +182,7 @@
     </span></a>
       </div>
     </div><img src="/assets/zloaAtGPgSSBgNcWJQ903srrIXU.jpg" alt="Restorative Dentistry">
-  </div></div><div>
+  </div></div><div class="svc-sticky">
   <div class="svc2">
     <img src="/assets/ZjY0BTp5DVQ17nw2XW8gePfddGI.jpg" alt="Orthodontics Care">
     <div class="sv-text">
@@ -220,7 +209,7 @@
     </span></a>
       </div>
     </div>
-  </div></div><div>
+  </div></div><div class="svc-sticky">
   <div class="svc2">
     
     <div class="sv-text">
@@ -247,7 +236,7 @@
     </span></a>
       </div>
     </div><img src="/assets/wEpWgWkZMdu8Vd8mpx3PTk96KE.jpg" alt="Preventive Dentistry">
-  </div></div><div>
+  </div></div><div class="svc-sticky">
   <div class="svc2">
     <img src="/assets/XQju9GhCD8R8Qm30QbNqjuwA5Q.jpg" alt="Emergency Dentistry">
     <div class="sv-text">
@@ -274,7 +263,7 @@
     </span></a>
       </div>
     </div>
-  </div></div><div class="lm-hidden-wrap">
+  </div></div><div class="svc-sticky lm-hidden-wrap">
   <div class="svc2">
     
     <div class="sv-text">
@@ -323,7 +312,7 @@
           </div>
           <form class="footer-form" data-demo-form>
             <label class="form-label">
-              <input type="email" name="email" placeholder="jane@framer.com" autocomplete="email">
+              <input type="email" name="email" placeholder="you@example.com" autocomplete="email">
             </label>
             <button type="submit" class="btn ">
     <span class="btn-label">

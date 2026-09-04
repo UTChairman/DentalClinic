@@ -1,4 +1,4 @@
-import { esc, btn, sectionTitle, shell } from "../lib.mjs";
+import { esc, btn, sectionTitle, shell, SPECIALTIES } from "../lib.mjs";
 
 const CHECK = "/assets/52i6cxp6iieg1GW5DSUcxIjAezo.svg";
 const VIDEO = "/assets/NI75xUgGXWZWqTzIFQtT4ct58.mp4";
@@ -46,14 +46,11 @@ export function serviceListPage({ services }) {
               <video src="${VIDEO}" autoplay muted loop playsinline></video>
             </div>
             <div class="svc-stats">
-              <span class="body-20-semibold-line" style="color:var(--black)">10 yers of  Experince</span>
-              <span class="body-20-semibold-line" style="color:var(--black)">5,000+ Smiles Transformed</span>
-              <span class="body-20-semibold-line" style="color:var(--black)">98% Patient Satisfaction</span>
-              <span class="body-20-semibold-line" style="color:var(--black)">1,200+ Pediatric Patients Treated</span>
+              ${SPECIALTIES.map((s) => `<span class="body-20-semibold-line" style="color:var(--black)">${esc(s)}</span>`).join("")}
             </div>
           </div>
           <div class="service-stack" data-loadmore-group>
-            ${services.map((s, i) => `<div${i >= 6 ? ' class="lm-hidden-wrap"' : ""}>${serviceCard02(s, i)}</div>`).join("")}
+            ${services.map((s, i) => `<div class="svc-sticky${i >= 6 ? " lm-hidden-wrap" : ""}">${serviceCard02(s, i)}</div>`).join("")}
           </div>
           <div class="load-more-wrap" style="padding-top:0">
             <button class="load-more" data-loadmore>Load More</button>
@@ -70,9 +67,7 @@ export function serviceListPage({ services }) {
     navVariant: "dark",
     content,
     extraCss: `
-      .lm-hidden-wrap { display: none; }
-      .service-stack > div { display: contents; }
-      .service-stack > div.lm-hidden-wrap { display: none; }
+      .lm-hidden-wrap { display: none !important; }
       @media (max-width: 1359.98px) {
         .svc-hero-pad { padding: 170px 30px 100px 30px !important; }
         .svc-list-wrap { gap: 60px !important; }
@@ -89,13 +84,15 @@ export function serviceDetailPage(s, { services }) {
   <div style="background:var(--white);border-radius:16px;padding:40px 20px;max-width:378px;width:100%;display:flex;flex-direction:column;gap:30px;flex:none" class="svcd-form">
     <h4 class="h4">Book Your Appointment Today</h4>
     <form style="display:flex;flex-direction:column;gap:20px" data-demo-form>
-      <label class="form-label"><span class="lbl">First Name *</span><input class="form-input" type="text" name="name" placeholder="Jane Smith" required></label>
-      <label class="form-label"><span class="lbl">Email *</span><input class="form-input" type="email" name="email" placeholder="jane@framer.com" required></label>
+      <label class="form-label"><span class="lbl">First Name *</span><input class="form-input" type="text" name="name" placeholder="Your full name" required></label>
+      <label class="form-label"><span class="lbl">Email *</span><input class="form-input" type="email" name="email" placeholder="you@example.com" required></label>
       <label class="form-label"><span class="lbl">Department *</span>
         <select class="form-input" name="department" required>
-          <option value="General">General</option>
-          <option value="Dental">Dental</option>
-          <option value="injury">injury</option>
+          <option value="General Check-up">General Check-up</option>
+          <option value="Teeth Replacement">Teeth Replacement</option>
+          <option value="Root Canal">Root Canal</option>
+                  <option value="Orthodontics">Orthodontics</option>
+                  <option value="Emergency">Emergency</option>
         </select>
       </label>
       ${btn("Send Message", "#", { submit: true })}

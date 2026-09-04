@@ -1,5 +1,5 @@
 import { esc, btn, sectionTitle, shell, ASSET } from "../lib.mjs";
-import { doctorCard, doctorCardBar, blogCard } from "./home.mjs";
+import { doctorCardBar, doctorFeature, blogCard } from "./home.mjs";
 
 const IMG = {
   hero1: "/assets/oG1ev6dVqDLTkkvVNbpIZlr2BWU.jpg",
@@ -20,7 +20,7 @@ const IMG = {
 };
 
 export function aboutPage({ doctors, blog }) {
-  const drBruno = doctors.find((d) => d.slug === "dr-bruno-fernandes") || doctors[0];
+  const doctor = doctors[0];
   const content = `
   <!-- About hero -->
   <section style="display:flex;justify-content:center;padding:120px 30px;overflow:hidden" class="about-hero-pad">
@@ -33,7 +33,7 @@ export function aboutPage({ doctors, blog }) {
         </div>
         <div style="display:flex;flex-direction:column;align-items:center;gap:30px;position:relative">
           <div class="about-float-card">
-            ${doctorCardBar({ ...drBruno, designation: "Chief Dental Officer" })}
+            ${doctorCardBar(doctor)}
           </div>
           <div class="about-title-row">
             <h1 class="h1">About</h1>
@@ -89,14 +89,12 @@ export function aboutPage({ doctors, blog }) {
       <div style="display:flex;flex-direction:column;gap:80px">
         <div class="sec-head">
           <div class="bullet-title">
-            ${sectionTitle("Our Team", "dark")}
-            <h2 class="h2">Team Members</h2>
+            ${sectionTitle("Your Dentist", "dark")}
+            <h2 class="h2">Meet Your Dentist</h2>
           </div>
-          ${btn("See All Doctors", "/doctors")}
+          ${btn("Book an Appointment", "/contact")}
         </div>
-        <div class="doctor-grid">
-          ${doctors.slice(0, 3).map(doctorCard).join("")}
-        </div>
+        ${doctorFeature(doctor)}
       </div>
     </div>
   </section>

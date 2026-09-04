@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#16281F"/>
+      <stop offset="100%" stop-color="#0D1B15"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+
+  <!-- soft accent glow -->
+  <circle cx="400" cy="420" r="300" fill="#D1FC71" opacity="0.06"/>
+
+  <!-- clinic cross badge -->
+  <circle cx="400" cy="392" r="96" fill="#E8302A"/>
+  <rect x="376" y="320" width="48" height="144" fill="#fff"/>
+  <rect x="328" y="368" width="144" height="48" fill="#fff"/>
+
+  <!-- monogram -->
+  <text x="400" y="600" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
+        font-size="132" font-weight="700" fill="#FFFFFF" letter-spacing="6">HR</text>
+
+  <!-- divider -->
+  <rect x="330" y="646" width="140" height="3" rx="1.5" fill="#D1FC71"/>
+
+  <text x="400" y="706" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
+        font-size="30" font-weight="600" fill="#FFFFFF" opacity="0.92">Dr. Habib Ur Rehman</text>
+  <text x="400" y="750" text-anchor="middle" font-family="Arial, Helvetica, sans-serif"
+        font-size="24" fill="#D1FC71" opacity="0.9">Senior Dental Surgeon</text>
+</svg>

@@ -12,6 +12,25 @@ export const ASSET = {
   cardArrow: "/assets/EWcBuUCZ9liB1aqmhgRvgdAOw.svg",
 };
 
+/* Dr. Habib Ur Rehman's areas of expertise (from the clinic prescription pad) */
+export const SPECIALTIES = [
+  "Fixed Teeth Replacement",
+  "Removable Teeth Replacement",
+  "Root Canal Treatment",
+  "Orthodontic Treatment",
+];
+
+/* Treatments shown in the main navigation dropdown */
+export const SERVICES = [
+  { name: "Pediatric Dentistry", slug: "pediatric-dentistry" },
+  { name: "Cosmetic Dentistry", slug: "cosmetic-dentistry" },
+  { name: "Restorative Dentistry", slug: "restorative-dentistry" },
+  { name: "Orthodontics Care", slug: "orthodontics-care" },
+  { name: "Preventive Dentistry", slug: "preventive-dentistry" },
+  { name: "Emergency Dentistry", slug: "emergency-dentistry" },
+  { name: "Periodontal Care", slug: "periodontal-care" },
+];
+
 /* Clinic details (from the printed prescription pad) */
 export const CLINIC = {
   name: "Lahore Poly Clinic",
@@ -79,33 +98,22 @@ export function navHtml(variant = "dark") {
           ${link("Home", "/")}
           ${link("About", "/about")}
           <div class="nav-dd">
-            <button class="nav-dd-toggle" aria-haspopup="true">All Pages ${caret}</button>
+            <button class="nav-dd-toggle" aria-haspopup="true">Services ${caret}</button>
             <div class="nav-dd-panel">
               <div class="nav-dd-col">
                 <div class="nav-dd-group">
-                  <span class="group-label">Demo Pages</span>
-                  ${link("Home", "/")}
-                </div>
-                <div class="nav-dd-group">
-                  <span class="group-label">Other Pages</span>
-                  ${link("About Us", "/about")}
-                  ${link("Contact", "/contact")}
-                  ${link("404", "/404")}
+                  ${SERVICES.slice(0, 4).map((s) => link(s.name, `/service/${s.slug}`)).join("\n                  ")}
                 </div>
               </div>
               <div class="nav-dd-col">
                 <div class="nav-dd-group">
-                  <span class="group-label">Inner Pages</span>
-                  ${link("Service", "/service")}
-                  ${link("Service Details (CMS)", "/service/pediatric-dentistry")}
-                  ${link("Doctors", "/doctors")}
-                  ${link("Doctor Details (CMS)", "/doctors/dr-james-anderson")}
-                  ${link("Blog", "/blog")}
-                  ${link("Blog Details (CMS)", "/blog/10-dental-care-tips-for-a-healthier-brighter-smile")}
+                  ${SERVICES.slice(4).map((s) => link(s.name, `/service/${s.slug}`)).join("\n                  ")}
+                  <a class="nav-link nav-dd-all" href="/service">View all treatments &rarr;</a>
                 </div>
               </div>
             </div>
           </div>
+          ${link("Our Doctor", "/doctors")}
           ${link("Blog", "/blog")}
         </nav>
         <div class="nav-cta">${btn("Contact Us", "/contact")}</div>
@@ -154,7 +162,7 @@ export function footerHtml() {
           </div>
           <form class="footer-form" data-demo-form>
             <label class="form-label">
-              <input type="email" name="email" placeholder="jane@framer.com" autocomplete="email">
+              <input type="email" name="email" placeholder="you@example.com" autocomplete="email">
             </label>
             ${btn("Subscribe Now", "#", { submit: true })}
           </form>

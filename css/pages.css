@@ -249,6 +249,183 @@
 @media (max-width: 1359.98px) { .doctor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; } }
 @media (max-width: 809.98px) { .doctor-grid { display: flex; flex-direction: column; gap: 24px; } }
 
+/* ---------- Before / After comparison slider ---------- */
+.choose-cards { display: flex; gap: 24px; }
+.choose-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+
+.ba-slider {
+  --pos: 50%;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--nature-02);
+  cursor: ew-resize;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;          /* vertical page scroll still works on mobile */
+}
+.ba-slider .ba-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+/* "After" layer is revealed from the right as the divider moves left */
+.ba-slider .ba-after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--pos));
+}
+.ba-slider.ba-animating .ba-after,
+.ba-slider.ba-animating .ba-handle {
+  transition: clip-path 0.85s cubic-bezier(0.4, 0, 0.2, 1), left 0.85s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.ba-label {
+  position: absolute;
+  top: 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  padding: 7px 12px;
+  border-radius: 999px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.ba-label-before { left: 14px; background: rgba(13, 27, 21, 0.72); color: var(--white); }
+.ba-label-after { right: 14px; background: var(--secondary); color: var(--primary); }
+
+.ba-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--pos);
+  width: 48px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: ew-resize;
+  touch-action: none;           /* the handle itself owns the gesture */
+  z-index: 3;
+}
+.ba-handle::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  background: var(--white);
+  box-shadow: 0 0 0 1px rgba(13, 27, 21, 0.12);
+}
+.ba-knob {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--white);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(13, 27, 21, 0.3);
+  transition: transform 0.25s cubic-bezier(0.3, 1.3, 0.4, 1);
+}
+.ba-slider:hover .ba-knob { transform: scale(1.08); }
+.ba-handle:active .ba-knob { transform: scale(0.95); }
+.ba-handle:focus-visible { outline: none; }
+.ba-handle:focus-visible .ba-knob { box-shadow: 0 0 0 3px var(--green), 0 6px 18px rgba(13, 27, 21, 0.3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ba-slider.ba-animating .ba-after,
+  .ba-slider.ba-animating .ba-handle { transition: none; }
+}
+@media (max-width: 1359.98px) {
+  .ba-slider { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 809.98px) {
+  .ba-slider { aspect-ratio: 4 / 3; border-radius: 16px; }
+}
+
+/* ---------- Featured single doctor ---------- */
+.doctor-feature {
+  display: flex;
+  align-items: stretch;
+  gap: 60px;
+  width: 100%;
+}
+.doctor-feature .df-photo {
+  flex: none;
+  width: 440px;
+  border-radius: 24px;
+  overflow: hidden;
+  display: block;
+}
+.doctor-feature .df-photo img {
+  width: 100%;
+  height: 100%;
+  min-height: 460px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 24px;
+  transition: transform 0.45s cubic-bezier(0.44, 0, 0.56, 1);
+}
+.doctor-feature .df-photo:hover img { transform: scale(1.03); }
+.doctor-feature .df-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+.doctor-feature .df-head { display: flex; flex-direction: column; gap: 10px; }
+.doctor-feature .df-role {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+  line-height: 170%;
+  color: var(--green);
+}
+.doctor-feature .df-bio { max-width: 620px; }
+.doctor-feature .df-specialties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 24px;
+  max-width: 620px;
+}
+.doctor-feature .df-spec {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  letter-spacing: -0.3px;
+  line-height: 150%;
+  color: var(--primary);
+}
+.doctor-feature .df-spec img { width: 20px; height: 20px; flex: none; }
+@media (max-width: 1359.98px) {
+  .doctor-feature { flex-direction: column; gap: 40px; }
+  .doctor-feature .df-photo { width: 100%; }
+  .doctor-feature .df-photo img { min-height: 0; aspect-ratio: 1.25; }
+}
+@media (max-width: 809.98px) {
+  .doctor-feature { gap: 32px; }
+  .doctor-feature .df-photo img { aspect-ratio: 0.95; }
+  .doctor-feature .df-specialties { grid-template-columns: 1fr; gap: 12px; }
+}
+
 .doctor-simple { display: flex; flex-direction: column; gap: 24px; border-radius: 16px; min-width: 0; }
 .doctor-simple .ds-imgwrap { border-radius: 12px; overflow: hidden; display: block; }
 .doctor-simple .ds-imgwrap img {

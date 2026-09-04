@@ -41,33 +41,27 @@
           <a class="nav-link" href="/">Home</a>
           <a class="nav-link" href="/about">About</a>
           <div class="nav-dd">
-            <button class="nav-dd-toggle" aria-haspopup="true">All Pages <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 5.25 7 8.75l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="nav-dd-toggle" aria-haspopup="true">Services <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3.5 5.25 7 8.75l3.5-3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
             <div class="nav-dd-panel">
               <div class="nav-dd-col">
                 <div class="nav-dd-group">
-                  <span class="group-label">Demo Pages</span>
-                  <a class="nav-link" href="/">Home</a>
-                </div>
-                <div class="nav-dd-group">
-                  <span class="group-label">Other Pages</span>
-                  <a class="nav-link" href="/about">About Us</a>
-                  <a class="nav-link" href="/contact">Contact</a>
-                  <a class="nav-link" href="/404">404</a>
+                  <a class="nav-link" href="/service/pediatric-dentistry">Pediatric Dentistry</a>
+                  <a class="nav-link" href="/service/cosmetic-dentistry">Cosmetic Dentistry</a>
+                  <a class="nav-link" href="/service/restorative-dentistry">Restorative Dentistry</a>
+                  <a class="nav-link" href="/service/orthodontics-care">Orthodontics Care</a>
                 </div>
               </div>
               <div class="nav-dd-col">
                 <div class="nav-dd-group">
-                  <span class="group-label">Inner Pages</span>
-                  <a class="nav-link" href="/service">Service</a>
-                  <a class="nav-link" href="/service/pediatric-dentistry">Service Details (CMS)</a>
-                  <a class="nav-link" href="/doctors">Doctors</a>
-                  <a class="nav-link" href="/doctors/dr-james-anderson">Doctor Details (CMS)</a>
-                  <a class="nav-link" href="/blog">Blog</a>
-                  <a class="nav-link" href="/blog/10-dental-care-tips-for-a-healthier-brighter-smile">Blog Details (CMS)</a>
+                  <a class="nav-link" href="/service/preventive-dentistry">Preventive Dentistry</a>
+                  <a class="nav-link" href="/service/emergency-dentistry">Emergency Dentistry</a>
+                  <a class="nav-link" href="/service/periodontal-care">Periodontal Care</a>
+                  <a class="nav-link nav-dd-all" href="/service">View all treatments &rarr;</a>
                 </div>
               </div>
             </div>
           </div>
+          <a class="nav-link" href="/doctors">Our Doctor</a>
           <a class="nav-link" href="/blog">Blog</a>
         </nav>
         <div class="nav-cta"><a class="btn " href="/contact">
@@ -101,13 +95,15 @@
   <div style="background:var(--white);border-radius:16px;padding:40px 20px;max-width:378px;width:100%;display:flex;flex-direction:column;gap:30px;flex:none" class="svcd-form">
     <h4 class="h4">Book Your Appointment Today</h4>
     <form style="display:flex;flex-direction:column;gap:20px" data-demo-form>
-      <label class="form-label"><span class="lbl">First Name *</span><input class="form-input" type="text" name="name" placeholder="Jane Smith" required></label>
-      <label class="form-label"><span class="lbl">Email *</span><input class="form-input" type="email" name="email" placeholder="jane@framer.com" required></label>
+      <label class="form-label"><span class="lbl">First Name *</span><input class="form-input" type="text" name="name" placeholder="Your full name" required></label>
+      <label class="form-label"><span class="lbl">Email *</span><input class="form-input" type="email" name="email" placeholder="you@example.com" required></label>
       <label class="form-label"><span class="lbl">Department *</span>
         <select class="form-input" name="department" required>
-          <option value="General">General</option>
-          <option value="Dental">Dental</option>
-          <option value="injury">injury</option>
+          <option value="General Check-up">General Check-up</option>
+          <option value="Teeth Replacement">Teeth Replacement</option>
+          <option value="Root Canal">Root Canal</option>
+                  <option value="Orthodontics">Orthodontics</option>
+                  <option value="Emergency">Emergency</option>
         </select>
       </label>
       <button type="submit" class="btn ">
@@ -138,7 +134,7 @@
           </div>
           <form class="footer-form" data-demo-form>
             <label class="form-label">
-              <input type="email" name="email" placeholder="jane@framer.com" autocomplete="email">
+              <input type="email" name="email" placeholder="you@example.com" autocomplete="email">
             </label>
             <button type="submit" class="btn ">
     <span class="btn-label">

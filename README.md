@@ -9,7 +9,7 @@ A pixel-faithful, dependency-free static clone of the RedDent Framer project
 index.html              Home
 about/ contact/ 404.html
 service/                Listing + 7 service detail pages
-doctors/                Listing + 7 doctor detail pages
+doctors/                "Our Doctor" page + Dr. Habib Ur Rehman's profile
 blog/                   Listing + 9 blog post pages
 assets/                 All images, SVGs, and videos (downloaded from the Framer project)
 css/site.css            Design tokens, typography presets, nav, footer, buttons, animations
@@ -26,7 +26,7 @@ screenshot.mjs          Full-page screenshot helper (Puppeteer)
 
 ```bash
 node serve.mjs          # serve at http://localhost:3000
-node build.mjs          # regenerate all 30 HTML pages from data/ + build/ templates
+node build.mjs          # regenerate all 24 HTML pages from data/ + build/ templates
 node screenshot.mjs http://localhost:3000 [label] [width]
 ```
 
